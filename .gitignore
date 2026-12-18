@@ -1,0 +1,32 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Archivos compilados
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+# Configuraciones locales
+appsettings.Development.json
+appsettings.Local.json
+.env
+
+# Bases de datos locales
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+# Archivos temporales
+*.tmp
+*.log
+*.cache
+
+# Resultados de pruebas
+TestResults/

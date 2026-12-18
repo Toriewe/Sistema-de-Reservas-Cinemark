@@ -1,0 +1,110 @@
+@model IEnumerable<WebCinemark.Models.Pelicula>
+
+@{
+    ViewData["Title"] = "Películas";
+    int pagina = ViewBag.Pagina ?? 1;
+    int totalPaginas = ViewBag.TotalPaginas ?? 1;
+    string buscar = ViewBag.Buscar ?? "";
+}
+
+<div class="encabezado-listado">
+    <div>
+        <h1>Películas</h1>
+        <p>Consulta y administra el catálogo de películas.</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i>
+        Registrar película
+    </a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="search"
+               name="buscar"
+               value="@buscar"
+               class="form-control"
+               placeholder="Buscar por película, género o clasificación" />
+    </div>
+
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Buscar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+
+    <div class="col-auto">
+        <a asp-action="ExportarExcel"
+           asp-route-buscar="@buscar"
+           class="btn btn-success">
+            <i class="bi bi-file-earmark-excel"></i>
+            Exportar a Excel
+        </a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table text-center align-middle">
+        <thead>
+            <tr>
+                <th>Película</th>
+                <th>Género</th>
+                <th>Clasificación</th>
+                <th>Estreno</th>
+                <th>Duración</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NomPelicula</td>
+                    <td>@item.CodigoGeneroNavigation?.TipoGenero</td>
+                    <td>@item.Clasificacion</td>
+                    <td>@item.FechaEstreno?.ToString("dd/MM/yyyy")</td>
+                    <td>@item.DuracionPeliMin min</td>
+                    <td>@(item.Estado ? "Activa" : "Inactiva")</td>
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@item.CodigoPelicula"
+                           class="btn-editar">Editar</a>
+                        |
+                        <a asp-action="Details"
+                           asp-route-id="@item.CodigoPelicula">Detalles</a>
+                    </td>
+                </tr>
+            }
+
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7">No se encontraron películas.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <span>Página @pagina de @totalPaginas</span>
+
+    <div>
+        @if (pagina > 1)
+        {
+            <a asp-action="Index"
+               asp-route-buscar="@buscar"
+               asp-route-pagina="@(pagina - 1)"
+               class="btn btn-outline-primary">Anterior</a>
+        }
+
+        @if (pagina < totalPaginas)
+        {
+            <a asp-action="Index"
+               asp-route-buscar="@buscar"
+               asp-route-pagina="@(pagina + 1)"
+               class="btn btn-outline-primary">Siguiente</a>
+        }
+    </div>
+</div>

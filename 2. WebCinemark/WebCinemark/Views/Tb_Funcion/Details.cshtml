@@ -1,0 +1,46 @@
+@model WebCinemark.Models.Funcion
+
+@{
+    ViewData["Title"] = "Detalles de la función";
+}
+
+<h1>Detalles de la función</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Película</dt>
+    <dd class="col-sm-9">@(Model.CodigoPeliculaNavigation?.NomPelicula ?? "Sin película")</dd>
+
+    <dt class="col-sm-3">Tipo de proyección</dt>
+    <dd class="col-sm-9">@(Model.CodigoTipoProyeccionNavigation?.NombreTipo ?? "Sin tipo")</dd>
+
+    <dt class="col-sm-3">Sede</dt>
+    <dd class="col-sm-9">@(Model.Sala?.CodigoSedeNavigation?.NomSede ?? "Sin sede")</dd>
+
+    <dt class="col-sm-3">Sala</dt>
+    <dd class="col-sm-9">@Model.CodigoSala</dd>
+
+    <dt class="col-sm-3">Fecha</dt>
+    <dd class="col-sm-9">@Model.FechaFuncion.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-3">Hora de inicio</dt>
+    <dd class="col-sm-9">@Model.HoraInicio.ToString("HH:mm")</dd>
+
+    <dt class="col-sm-3">Hora de fin</dt>
+    <dd class="col-sm-9">@Model.HoraFin.ToString("HH:mm")</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">@(Model.Estado ? "Activa" : "Inactiva")</dd>
+</dl>
+
+<div class="d-flex align-items-center gap-3 flex-wrap mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.CodigoFuncion" class="btn btn-primary">
+        <i class="bi bi-pencil-square"></i>
+        Editar
+    </a>
+
+    <a asp-action="Index" class="btn-volver">
+        <i class="bi bi-arrow-left"></i>
+        Volver a la lista
+    </a>
+</div>

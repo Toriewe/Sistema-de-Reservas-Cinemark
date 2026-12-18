@@ -1,0 +1,46 @@
+﻿@model WebCinemark.Models.Reserva
+
+@{
+    ViewData["Title"] = "Pago de reserva";
+}
+
+<h1>Pago de reserva</h1>
+<hr />
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-info">@TempData["Mensaje"]</div>
+}
+
+<div class="card p-4" style="max-width: 600px;">
+    <h4>Reserva @Model.CodigoReserva</h4>
+
+    <p>
+        <strong>Monto total:</strong>
+        S/ @Model.MontoTotal.ToString("F2")
+    </p>
+
+    <p>
+        <strong>Medio de pago:</strong>
+        @(ViewBag.MedioPago ?? "No disponible")
+    </p>
+
+    @if (ViewBag.PagoPendiente == true)
+    {
+        <form asp-action="ConfirmarPago"
+              asp-route-codigoReserva="@Model.CodigoReserva"
+              method="post">
+            @Html.AntiForgeryToken()
+
+            <button type="submit" class="btn btn-primary">
+                Confirmar pago
+            </button>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-success mb-0">
+            Pago completado. Esta reserva está confirmada.
+        </div>
+    }
+</div>

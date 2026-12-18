@@ -1,0 +1,140 @@
+﻿@model WebCinemark.ViewModels.CrearReservaViewModel
+
+@{
+    ViewData["Title"] = "Registrar reserva";
+}
+
+<h1>Registrar reserva</h1>
+<hr />
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-info">@TempData["Mensaje"]</div>
+}
+
+<form asp-action="Create" method="get" class="mb-4">
+    <label class="form-label" for="funcionId">Primero selecciona una función</label>
+
+    <div class="d-flex gap-2">
+        <select id="funcionId"
+                name="funcionId"
+                class="form-select"
+                asp-items="Model.Funciones">
+            <option value="">-- Selecciona una función --</option>
+        </select>
+
+        <button type="submit" class="btn btn-outline-primary">
+            Ver asientos
+        </button>
+    </div>
+</form>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <input type="hidden" asp-for="CodigoFuncion" />
+
+    <div class="mb-3">
+        <label asp-for="CodigoCliente" class="form-label">Cliente</label>
+        <select asp-for="CodigoCliente"
+                asp-items="Model.Clientes"
+                class="form-select">
+            <option value="">-- Selecciona un cliente --</option>
+        </select>
+        <span asp-validation-for="CodigoCliente" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CodigoCanalVenta" class="form-label">Canal de venta</label>
+        <select asp-for="CodigoCanalVenta"
+                asp-items="Model.Canales"
+                class="form-select">
+            <option value="">-- Selecciona un canal --</option>
+        </select>
+        <span asp-validation-for="CodigoCanalVenta" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CodigoMedioPago" class="form-label">Medio de pago</label>
+        <select asp-for="CodigoMedioPago"
+                asp-items="Model.MediosPago"
+                class="form-select">
+            <option value="">-- Selecciona un medio de pago --</option>
+        </select>
+        <span asp-validation-for="CodigoMedioPago" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CodigoTipoReserva" class="form-label">Tipo de reserva</label>
+
+        <select asp-for="CodigoTipoReserva"
+                id="CodigoTipoReserva"
+                class="form-select">
+            <option value="">-- Selecciona un tipo --</option>
+
+            @foreach (var tarifa in Model.TarifasReserva)
+            {
+                <option value="@tarifa.CodigoTipoReserva"
+                        data-precio="@tarifa.Precio.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                        selected="@(Model.CodigoTipoReserva == tarifa.CodigoTipoReserva ? "selected" : null)">
+                    @tarifa.NombreTipo — S/ @tarifa.Precio.ToString("F2")
+                </option>
+            }
+        </select>
+
+        <span asp-validation-for="CodigoTipoReserva" class="text-danger"></span>
+    </div>
+
+    <div class="alert alert-info">
+        Precio por asiento: <strong id="precioUnitario">Selecciona un tipo</strong><br />
+        Total estimado: <strong id="montoEstimado">S/ 0.00</strong>
+    </div>
+
+    <p class="text-muted">
+        El precio se calcula según el tipo de reserva y la proyección de la función.
+    </p>
+
+    <h4>Asientos disponibles</h4>
+
+    @if (!Model.CodigoFuncion.HasValue)
+    {
+        <p>Selecciona una función y pulsa “Ver asientos”.</p>
+    }
+    else if (Model.Asientos.Count == 0)
+    {
+        <p>No hay asientos disponibles para esta función.</p>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var asiento in Model.Asientos)
+            {
+                <div class="col-6 col-md-3 mb-2">
+                    <label class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="CodigosAsiento"
+                               value="@asiento.CodigoAsiento" />
+
+                        <span class="form-check-label">
+                            Fila @asiento.NumeroFila, asiento @asiento.NumeroColumna
+                        </span>
+                    </label>
+                </div>
+            }
+        </div>
+    }
+
+    <button type="submit"
+            class="btn btn-primary mt-3"
+            disabled="@(Model.Asientos.Count == 0)">
+        Registrar reserva pendiente
+    </button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/reservas-create.js" asp-append-version="true"></script>
+}

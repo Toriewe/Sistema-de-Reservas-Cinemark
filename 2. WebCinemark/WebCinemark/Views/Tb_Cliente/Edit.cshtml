@@ -1,0 +1,149 @@
+@model WebCinemark.Models.Cliente
+
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+
+<h1>Editar cliente</h1>
+
+<h4>Cliente</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit"
+              asp-route-id="@Model.CodigoCliente"
+              method="post">
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <input type="hidden" asp-for="CodigoCliente" />
+
+            <div class="form-group mb-3">
+                <label asp-for="CodigoUbigeo" class="control-label">Ubigeo</label>
+
+                <input type="search"
+                       id="buscarUbigeo"
+                       class="form-control mb-2"
+                       placeholder="Escribe tu distrito, provincia o departamento"
+                       autocomplete="off" />
+
+                <select asp-for="CodigoUbigeo"
+                        asp-items="ViewBag.CodigoUbigeo"
+                        id="CodigoUbigeo"
+                        class="form-select">
+                    <option value="">-- Selecciona una opción --</option>
+                </select>
+
+                <small class="form-text text-muted">
+                    Escribe para filtrar la lista y luego selecciona tu Ubigeo.
+                </small>
+                <span asp-validation-for="CodigoUbigeo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="NomCliente" class="control-label"></label>
+                <input asp-for="NomCliente" class="form-control" />
+                <span asp-validation-for="NomCliente" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ApellCliente" class="control-label"></label>
+                <input asp-for="ApellCliente" class="form-control" />
+                <span asp-validation-for="ApellCliente" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Dni" class="control-label"></label>
+                <input asp-for="Dni"
+                       type="text"
+                       inputmode="numeric"
+                       maxlength="8"
+                       pattern="[0-9]{8}"
+                       class="form-control" />
+                <span asp-validation-for="Dni" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CorreoCliente" class="control-label"></label>
+                <input asp-for="CorreoCliente" class="form-control" />
+                <span asp-validation-for="CorreoCliente" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="TelCliente" class="control-label"></label>
+                <input asp-for="TelCliente" class="form-control" />
+                <span asp-validation-for="TelCliente" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FechaNaciCliente" class="control-label"></label>
+                <input asp-for="FechaNaciCliente" type="date" class="form-control" />
+                <span asp-validation-for="FechaNaciCliente" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Sexo" class="control-label"></label>
+                <select asp-for="Sexo" class="form-select">
+                    <option value="">-- Selecciona una opción --</option>
+                    <option value="F">Femenino</option>
+                    <option value="M">Masculino</option>
+                    <option value="O">Otro</option>
+                </select>
+                <span asp-validation-for="Sexo" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="Estado" class="form-check-input" />
+                <label asp-for="Estado" class="form-check-label"></label>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 flex-wrap mt-4">
+                <button type="submit" class="btn btn-primary">
+                    Guardar cambios
+                </button>
+
+                <a asp-action="Index" class="btn-volver">
+                    <i class="bi bi-arrow-left"></i>
+                    Volver a la lista
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        (() => {
+            const buscador = document.getElementById("buscarUbigeo");
+            const selector = document.getElementById("CodigoUbigeo");
+
+            if (!(buscador instanceof HTMLInputElement) ||
+                !(selector instanceof HTMLSelectElement)) {
+                return;
+            }
+
+            buscador.addEventListener("input", () => {
+                const texto = buscador.value.trim().toLocaleLowerCase();
+
+                Array.from(selector.options).forEach(opcion => {
+                    if (opcion.value === "") {
+                        return;
+                    }
+
+                    opcion.hidden = !opcion.textContent
+                        .toLocaleLowerCase()
+                        .includes(texto);
+                });
+
+                const seleccionActual = selector.selectedOptions[0];
+
+                if (seleccionActual && seleccionActual.hidden) {
+                    selector.value = "";
+                }
+            });
+        })();
+    </script>
+}

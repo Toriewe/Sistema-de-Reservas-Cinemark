@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="banner-inicio">
+    <span class="banner-etiqueta">PORTAL ADMINISTRATIVO</span>
+    <h1>Bienvenido a Cinemark</h1>
+    <p>
+        Gestiona tus clientes, películas y funciones
+        desde un solo lugar.
+    </p>
+</section>
+
+<section class="modulos-inicio">
+
+    <h2>Módulos de gestión</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="tarjeta-modulo">
+                <i class="bi bi-people"></i>
+                <h3>Clientes</h3>
+                <p>Administra y consulta los clientes registrados.</p>
+                <a asp-controller="Tb_Cliente"
+                   asp-action="Index"
+                   class="btn-modulo">Ingresar →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tarjeta-modulo">
+                <i class="bi bi-film"></i>
+                <h3>Películas</h3>
+                <p>Gestiona el catálogo de películas.</p>
+                <a asp-controller="Tb_Pelicula"
+                   asp-action="Index"
+                   class="btn-modulo">Ingresar →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tarjeta-modulo">
+                <i class="bi bi-calendar-event"></i>
+                <h3>Funciones</h3>
+                <p>Consulta y administra las funciones.</p>
+                <a asp-controller="Tb_Funcion"
+                   asp-action="Index"
+                   class="btn-modulo">Ingresar →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tarjeta-modulo">
+                <i class="bi bi-ticket-perforated"></i>
+                <h3>Reservas</h3>
+                <p>Registra una reserva y selecciona sus asientos.</p>
+                <a asp-controller="Reservas"
+                   asp-action="Create"
+                   class="btn-modulo">
+                    Ingresar →
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>

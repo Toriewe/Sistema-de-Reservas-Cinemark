@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ProyCinemark_ADO/ProyCinemark_ADO.csproj" />
+  <Project Path="ProyCinemark_BE/ProyCinemark_BE.csproj" />
+  <Project Path="ProyCinemark_BL/ProyCinemark_BL.csproj" />
+  <Project Path="ProyCinemark_GUI/ProyCinemark_GUI.csproj" />
+</Solution>
